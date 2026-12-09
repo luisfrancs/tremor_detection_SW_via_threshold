@@ -1,6 +1,6 @@
 # Threshold Based Resting Tremor Detection
 
-A small Python project for detecting resting tremor from one MONIPAR smartwatch accelerometer recording cell at a time. Detection uses triaxial vector magnitude, Butterworth bandpass filters, positive moving RMS envelopes, and user-supplied thresholds. It does not use artificial intelligence or machine learning.
+A Python project for detecting resting tremor from one MONIPAR smartwatch accelerometer. Detection uses triaxial vector magnitude, Butterworth bandpass filters, positive moving RMS envelopes, and user-supplied thresholds.
 
 ## Repository files
 
@@ -72,11 +72,9 @@ The notebook downloads dataset files when they are missing, then processes each 
 ```python
 from monipar_data import plot_class_detection_bar
 
-plot_end = min(2500, common_length)  # plot at most 50 seconds at 50 Hz
 plot_class_detection_bar(
     one_movement_gt[:common_length],
     one_result["movement_detected"][:common_length],
-    end=plot_end,
     class_names={False: "Rest", True: "Movement"},
     title="Movement: ground truth vs detection",
 )
