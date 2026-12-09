@@ -98,21 +98,9 @@ The paper describes methods to derive objective tremor assessment indicators fro
 
 ### 1. Tremor amplitude
 
-The proposed approach calculates the RMS acceleration of the tremor-band signal for each analysis window (3.5–7.5 Hz).
+The proposed approach calculates the RMS acceleration of the tremor-band signal.
 
-The RMS acceleration is then converted into an acceleration level:
-
-\[
-L_a = 20\log_{10}\left(\frac{a}{a_0}\right)
-\]
-
-where:
-
-- \(a\): RMS acceleration in m/s².
-- \(a_0\): Reference acceleration of 1 µm/s² (10⁻⁶ m/s²).
-- \(L_a\): Acceleration level in dB.
-
-The amplitude indicator is obtained by calculating the 75th percentile of the acceleration levels across windows classified as both resting and tremor-positive.
+The amplitude indicator is obtained by calculating the 75th percentile of the RMS samples identified as resting and tremor-positive.
 
 This percentile was selected because it showed better agreement with the clinical assessment using UPDRS item 3.17.
 
@@ -122,7 +110,7 @@ This percentile was selected because it showed better agreement with the clinica
 
 Tremor constancy quantifies the proportion of time during which resting tremor is present.
 
-The paper derives this indicator by combining resting-context detection and tremor detection. The percentage of tremor occurrence is reported instead of relying exclusively on the discrete UPDRS item 3.18 scale (0–4).
+This indicator is derived by combining resting-context detection and tremor detection. The percentage of tremor occurrence is reported instead of relying exclusively on the discrete UPDRS item 3.18 scale (0–4).
 
 In the current implementation, constancy is calculated as the proportion of algorithmically resting samples that are also classified as tremor-positive.
 
@@ -134,10 +122,6 @@ The paper evaluates the proposed amplitude and constancy indicators against clin
 
 - **UPDRS 3.17:** Resting tremor amplitude.
 - **UPDRS 3.18:** Constancy of resting tremor.
-
-The results demonstrate a strong association between the automated indicators and clinical assessments, supporting their potential use in objective smartwatch-based tremor monitoring.
-
-The paper provides complementary methodological background; its reported clinical validation should not be interpreted as validation of the threshold-based implementation in this repository.
 
 ## MONIPAR ground-truth labels
 
