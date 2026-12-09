@@ -1,4 +1,4 @@
-"""Threshold-based resting tremor detector for one MONIPAR data cell."""
+"""Threshold-based resting tremor detector"""
 
 import numpy as np
 from scipy import signal
@@ -39,7 +39,7 @@ def _bandpass_filter(data, low_hz, high_hz, sample_rate, filter_order):
 
 
 def _rms_envelope(data, window_samples):
-    """Compute a positive moving RMS envelope using a centered window."""
+    """Compute a moving RMS envelope using a centered window."""
     squared_mean = uniform_filter1d(data ** 2, size=window_samples, mode="nearest")
     return np.sqrt(np.maximum(squared_mean, 0.0))
 
@@ -81,35 +81,34 @@ def detect_tremor(
 
     file_data = _as_samples_by_columns(file_data)
     acceleration = file_data[:, ACCELERATION_COLUMNS] / sensitivity
-    vector_magnitude = np.sqrt(np.sum(acceleration ** 2, axis=1))
+    vector_magnitude = np.sqrt(np.sum(acceleration ** 2, axis=1)) #Compute vector magnitude of acceleration
 
-    movement_signal = _bandpass_filter(
-        vector_magnitude, movement_band[0], movement_band[1], sample_rate, filter_order
-    )
-    tremor_signal = _bandpass_filter(
-        vector_magnitude, tremor_band[0], tremor_band[1], sample_rate, filter_order
-    )
+    # Bandpass filter the vector magnitude to isolate movement and tremor frequency bands
+    movement_signal = _bandpass_filter( vector_magnitude, movement_band[0], movement_band[1], sample_rate, filter_order  )
+    tremor_signal = _bandpass_filter( vector_magnitude, tremor_band[0], tremor_band[1], sample_rate, filter_order  )
 
+    # RMS envelope computation
     rms_window_samples = max(1, int(round(rms_window_seconds * sample_rate)))
     movement_rms = _rms_envelope(movement_signal, rms_window_samples)
     tremor_rms = _rms_envelope(tremor_signal, rms_window_samples)
 
+    #Threshold-based detection
     movement_detected = movement_rms >= movement_threshold
     tremor_detected = tremor_rms >= tremor_threshold
     resting = ~movement_detected
     tremor_at_rest = tremor_detected & resting
 
+    # Compute constancy and amplitude metrics
     resting_samples = np.count_nonzero(resting)
     constancy_percent = (
         100.0 * np.count_nonzero(tremor_at_rest) / resting_samples
         if resting_samples
-        else np.nan
-    )
+        else np.nan)
+    
     amplitude = (
         float(np.percentile(tremor_rms[tremor_at_rest], amplitude_percentile))
         if np.any(tremor_at_rest)
-        else np.nan
-    )
+        else np.nan  )
 
     return {
         "vector_magnitude": vector_magnitude,

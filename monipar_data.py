@@ -120,8 +120,8 @@ def plot_class_detection_bar(
     xlabel="Sample index",
     legend_title="Classes",
     cmap_name="tab10",
-    show=True,
-):
+    show=True):
+    
     """Plot ground truth and prediction as compact categorical time bars."""
     y_true = np.asarray(y_true).reshape(-1)
     y_pred = np.asarray(y_pred).reshape(-1)

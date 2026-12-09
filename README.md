@@ -38,7 +38,7 @@ print(result["constancy_percent"])
 print(result["amplitude_percentile"])
 ```
 
-Threshold values above are examples only. The detector reads acceleration from columns 1, 2, and 3, sampled at 50 Hz, and divides by 9.8 as in the source notebook. It computes the Euclidean vector magnitude, filters it into the movement band (default 0.3–3 Hz) and tremor band (default 3–8 Hz), and computes a positive moving RMS envelope for each filtered band. Each RMS envelope is compared directly with its non-negative threshold. Thresholds therefore use g RMS units. The RMS window defaults to one second and can be changed with `rms_window_seconds`.
+Threshold values above are examples only. The detector reads acceleration from columns 1, 2, and 3, sampled at 50 Hz, and divides by 9.8 as in the source notebook. It computes the Euclidean vector magnitude, filters it into the movement band (default 0.3–3 Hz) and tremor band (default 3–8 Hz), and computes the moving RMS envelope for each filtered band. Each RMS envelope is compared directly with its non-negative threshold. Thresholds therefore use g RMS units. The RMS window defaults to one second and can be changed with `rms_window_seconds`.
 
 The returned `movement_detected` and `tremor_detected` arrays are sample masks. Per-cell metrics are:
 
