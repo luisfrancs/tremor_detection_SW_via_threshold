@@ -9,7 +9,7 @@ from matplotlib.patches import Patch
 from scipy.io import loadmat
 
 
-EXERCISE_LABEL_COLUMN = 4  # Column 5 in the MATLAB dataset; Python index is 4.
+EXERCISE_LABEL_COLUMN = 4  # Column 5 in the MATLAB dataset; Python index is 4
 TREMOR_LABEL_COLUMN = 0
 DATASET_FILES = {
     "supervised": {
